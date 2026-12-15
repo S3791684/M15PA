@@ -1,0 +1,108 @@
+Module 15 Lab and Programming Assignment AI-Assisted Python Debugging
+
+1.  COMPLETE AI PROMPT
+
+Act as a Python programming tutor. I am a beginning Python programmer
+working with penguin species counts.
+
+I have written a Python program that analyzes the number of observations
+for three penguin species. The program runs without errors, but it
+produces incorrect results.
+
+Please identify the two logic errors in my program.
+
+The expected results are:
+
+-   Total penguins: 342
+-   Largest species: Adelie
+-   Largest count: 151
+-   Percentage of total: 44.15%
+
+Please provide a brief explanation of each error and the corrected
+Python statements. Keep your explanations beginner-friendly.
+
+Here is my starter code:
+
+    species = ["Adelie", "Chinstrap", "Gentoo"]
+    counts = [151, 68, 123]
+
+    print("Palmer Penguins Analysis")
+    print()
+
+    # Calculate the total number of penguins
+    total = counts[0] + counts[1]
+
+    # Find the species with the largest count
+    largest_index = counts.index(min(counts))
+    largest_species = species[largest_index]
+    largest_count = counts[largest_index]
+
+    # Calculate the percentage of the largest species
+    percentage = largest_count / total * 100
+
+    # Display the results
+    print("Total penguins:", total)
+    print("Largest species:", largest_species)
+    print("Largest count:", largest_count)
+    print(f"Percentage of total: {percentage:.2f}%")
+
+2.  AI CHATBOT RESPONSE
+
+Error 1: Incorrect calculation of the total
+
+Original statement: total = counts[0] + counts[1]
+
+Problem: The program only adds the first two species counts (151 + 68),
+leaving out Gentoo (123).
+
+Corrected statement: total = counts[0] + counts[1] + counts[2]
+
+Alternatively, sum(counts) could be used to add all the values in the
+list.
+
+Error 2: Finding the smallest species instead of the largest
+
+Original statement: largest_index = counts.index(min(counts))
+
+Problem: The min() function finds the smallest number in the list. We
+need the largest population instead.
+
+Corrected statement: largest_index = counts.index(max(counts))
+
+The max() function finds the largest number, which is 151, corresponding
+to Adelie.
+
+Verification
+
+After correcting both statements, the program should produce:
+
+Palmer Penguins Analysis
+
+Total penguins: 342 Largest species: Adelie Largest count: 151
+Percentage of total: 44.15%
+
+Both corrections address logic errors rather than syntax errors. The
+original program ran successfully, but the incorrect calculations caused
+inaccurate results.
+
+3.  REFLECTION QUESTIONS
+
+4.  Did the AI correctly identify both logic errors? Explain briefly.
+
+Yes. The AI correctly identified that the program was leaving out the
+third species when calculating the total and was using min() instead of
+max() to find the largest species.
+
+2.  Why is it important to verify AI-generated code instead of assuming
+    that its suggestions are correct?
+
+It is important to verify AI-generated code because AI can make mistakes
+or provide incorrect solutions. Testing the code helps ensure the
+results are accurate and the program works as intended.
+
+3.  What is one potential risk of using AI-generated programming
+    solutions without reviewing them?
+
+One potential risk is that incorrect calculations or logic errors could
+go unnoticed, resulting in inaccurate information or misleading
+conclusions.
